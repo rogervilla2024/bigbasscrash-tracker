@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bigbass-primary: #0ea5e9;
+  --bigbass-secondary: #0284c7;
+  --bigbass-accent: #22c55e;
+  --bigbass-gold: #f59e0b;
+  --bigbass-water: #0369a1;
+}
+
+body {
+  @apply bg-bigbass-darker text-slate-100 antialiased;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Gradient text for branding - Water/Ocean theme */
+.gradient-text {
+  @apply bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent;
+}
+
+/* Gold gradient for catches/jackpots */
+.gradient-gold {
+  @apply bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 bg-clip-text text-transparent;
+}
+
+/* Card styling - Ocean depth feel */
+.card {
+  @apply bg-slate-800/50 backdrop-blur-sm rounded-xl p-4 border border-sky-900/30;
+}
+
+/* Warning card for RTP */
+.warning-card {
+  @apply bg-amber-900/30 backdrop-blur-sm rounded-xl p-4 border border-amber-500/50;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-sky-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-sky-600;
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Big Bass Crash - Fish swimming animation */
+@keyframes fish-swim {
+  0%, 100% {
+    transform: translateX(0) scaleX(1);
+  }
+  25% {
+    transform: translateX(8px) scaleX(1);
+  }
+  50% {
+    transform: translateX(0) scaleX(1);
+  }
+  75% {
+    transform: translateX(-8px) scaleX(1);
+  }
+}
+
+.animate-fish {
+  animation: fish-swim 3s ease-in-out infinite;
+}
+
+/* Bubble rise animation */
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-20px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.animate-bubble {
+  animation: bubble-rise 2s ease-in-out infinite;
+}
+
+/* Water wave effect */
+@keyframes water-wave {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.water-bg {
+  background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 25%, #0ea5e9 50%, #0369a1 75%, #0c4a6e 100%);
+  background-size: 200% 200%;
+  animation: water-wave 8s ease infinite;
+}
+
+/* Multiplier colors - Fishing themed */
+.mult-instant { @apply text-red-500; }      /* Lost catch */
+.mult-small-fry { @apply text-orange-400; } /* Small fry */
+.mult-bass { @apply text-yellow-400; }      /* Regular bass */
+.mult-good { @apply text-lime-400; }        /* Good catch */
+.mult-trophy { @apply text-green-400; }     /* Trophy fish */
+.mult-big-bass { @apply text-teal-400; }    /* Big bass */
+.mult-legendary { @apply text-cyan-400; }   /* Legendary */
+.mult-jackpot { @apply text-amber-400; }    /* Jackpot catch */
+
+/* RTP Warning styling */
+.rtp-warning {
+  @apply relative overflow-hidden;
+}
+
+.rtp-warning::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-amber-500/10 via-red-500/10 to-amber-500/10;
+  animation: warning-pulse 2s ease-in-out infinite;
+}
+
+@keyframes warning-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+/* Fish Bonus indicator */
+.fish-bonus {
+  @apply bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-900 font-bold px-3 py-1 rounded-full;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+}
+
+/* Catch size badges */
+.catch-badge {
+  @apply px-2 py-0.5 rounded-full text-xs font-medium;
+}
+
+.catch-small { @apply bg-slate-600/50 text-slate-300; }
+.catch-medium { @apply bg-sky-600/50 text-sky-200; }
+.catch-large { @apply bg-green-600/50 text-green-200; }
+.catch-trophy { @apply bg-amber-600/50 text-amber-200; }
+.catch-legendary { @apply bg-purple-600/50 text-purple-200; }

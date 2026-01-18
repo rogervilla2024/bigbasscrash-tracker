@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="water" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0ea5e9"/>
+      <stop offset="100%" style="stop-color:#0284c7"/>
+    </linearGradient>
+    <linearGradient id="fish" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22c55e"/>
+      <stop offset="100%" style="stop-color:#16a34a"/>
+    </linearGradient>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="48" fill="url(#water)"/>
+  <!-- Fish body -->
+  <ellipse cx="50" cy="50" rx="30" ry="18" fill="url(#fish)"/>
+  <!-- Fish tail -->
+  <path d="M 78 50 L 95 35 L 95 65 Z" fill="url(#fish)"/>
+  <!-- Fish eye -->
+  <circle cx="30" cy="45" r="6" fill="white"/>
+  <circle cx="28" cy="44" r="3" fill="#1a1a2e"/>
+  <!-- Fish fin -->
+  <path d="M 50 32 Q 55 20 60 32" stroke="url(#fish)" stroke-width="4" fill="none"/>
+  <!-- Bubbles -->
+  <circle cx="20" cy="35" r="3" fill="rgba(255,255,255,0.5)"/>
+  <circle cx="15" cy="45" r="2" fill="rgba(255,255,255,0.4)"/>
+</svg>
